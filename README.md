@@ -67,3 +67,23 @@ The dashboard flags passwords older than 365 days (strictly greater than 365)
 and accounts with at least 90 days since last access. These are assignment
 thresholds, not general security policy. Text labels accompany colors for
 accessibility, and the thresholds use the elapsed days computed by Go.
+
+## Frontend tests
+
+From the frontend directory, run:
+
+```sh
+npm test
+```
+
+Use `npm run test:watch` for interactive development. The Vitest suite uses
+React Testing Library with jsdom for dashboard behavior and mocked fetch/API
+responses for deterministic tests. It covers:
+
+- MFA filters and empty results
+- Password-age and inactivity threshold boundaries
+- API success, malformed responses, and network/HTTP errors
+- Dashboard loading, error recovery, refresh, user counts, and risk labels
+
+These tests do not require the Go server to be running. They complement, but
+do not replace, an end-to-end check against the running Go API in a browser.
