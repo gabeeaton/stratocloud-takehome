@@ -7,8 +7,6 @@ A full-stack user identity dashboard using Go and React.
 - `backend/` — Go API
 - `frontend/` — React application
 
-Setup instructions will be added as the application is implemented.
-
 ## Running the backend
 
 Requires Go 1.22 or newer.
@@ -32,3 +30,27 @@ days; they are never stored as fixed values. Invalid or future activity dates
 produce an internal server error rather than misleading metrics. The dates in
 the supplied sample data are preserved verbatim, including chronological
 inconsistencies between account creation and activity dates.
+
+## Running the frontend
+
+Requires Node.js 20.19+ (20.x) or 22.12+ and npm. With the backend running,
+open a second terminal from the repository root:
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Open `http://localhost:5173`. The Vite development server proxies `/api` to
+the Go server on port 8080, so the browser can use a same-origin API request.
+Use `npm run build` to type-check and create a production bundle. The Vite
+preview server also proxies the API for local verification; a production
+deployment must route `/api` to the Go service separately.
+
+## Frontend architecture
+
+The React application uses TypeScript and plain CSS. The API module validates
+responses at the network boundary, the page manages request state and refreshes,
+and presentation components render the summary and user table. The backend
+is the source of truth for the calculated activity metrics.
