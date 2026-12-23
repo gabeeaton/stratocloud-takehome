@@ -3,7 +3,7 @@ import { fetchUsers } from './api/users';
 import { SecuritySummary } from './components/SecuritySummary';
 import { UserTable } from './components/UserTable';
 import type { User } from './types/user';
-import { filterUsersByMfa, type MfaFilter } from './domain/security';
+import { filterUsersByMfa, INACTIVITY_LIMIT, PASSWORD_AGE_LIMIT, type MfaFilter } from './domain/security';
 
 type LoadState =
   | { status: 'loading' }
@@ -76,7 +76,7 @@ export default function App() {
               </select>
             </label>
             <p className="risk-legend">
-              Warnings: passwords older than 365 days; inactivity of 90 days or more.
+              Warnings: passwords older than {PASSWORD_AGE_LIMIT} days; inactivity of {INACTIVITY_LIMIT} days or more.
             </p>
           </div>
         )}
