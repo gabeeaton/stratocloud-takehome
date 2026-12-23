@@ -25,3 +25,10 @@ curl http://localhost:8080/api/users
 ```
 
 Run the backend tests from the same directory with `go test ./...`.
+
+The endpoint returns the original dates and computes `daysSincePasswordChange`
+and `daysSinceLastAccess` on every request. Both values count UTC calendar
+days; they are never stored as fixed values. Invalid or future activity dates
+produce an internal server error rather than misleading metrics. The dates in
+the supplied sample data are preserved verbatim, including chronological
+inconsistencies between account creation and activity dates.
