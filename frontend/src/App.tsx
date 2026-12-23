@@ -3,6 +3,7 @@ import { fetchUsers } from './api/users';
 import { SecuritySummary } from './components/SecuritySummary';
 import { UserTable } from './components/UserTable';
 import type { User } from './types/user';
+import { filterUsersByMfa, type MfaFilter } from './domain/security';
 
 type LoadState =
   | { status: 'loading' }
@@ -12,6 +13,8 @@ type LoadState =
 export default function App() {
   const [state, setState] = useState<LoadState>({ status: 'loading' });
   const [request, setRequest] = useState(0);
+  const [mfaFilter, setMfaFilter] = useState<MfaFilter>('all');
+  const visibleUsers = state.status === 'success' ? filterUsersByMfa(state.users, mfaFilter) : [];
 
   useEffect(() => {
     const controller = new AbortController();
@@ -58,9 +61,25 @@ export default function App() {
             <p>Activity metrics are calculated in UTC.</p>
           </div>
           {state.status === 'success' && (
-            <span className="record-count">{state.users.length} records</span>
+            <span className="record-count" role="status">{visibleUsers.length} of {state.users.length} users</span>
           )}
         </header>
+
+        {state.status === 'success' && state.users.length > 0 && (
+          <div className="table-toolbar">
+            <label className="filter-control">
+              MFA status
+              <select value={mfaFilter} onChange={(event) => setMfaFilter(event.target.value as MfaFilter)}>
+                <option value="all">All users</option>
+                <option value="enabled">MFA enabled</option>
+                <option value="disabled">MFA disabled</option>
+              </select>
+            </label>
+            <p className="risk-legend">
+              Warnings: passwords older than 365 days; inactivity of 90 days or more.
+            </p>
+          </div>
+        )}
 
         {state.status === 'loading' && (
           <div className="message" role="status">Loading users…</div>
@@ -75,7 +94,14 @@ export default function App() {
         {state.status === 'success' && (
           state.users.length === 0
             ? <div className="message" role="status">No users found.</div>
-            : <UserTable users={state.users} />
+            : visibleUsers.length === 0
+              ? <div className="message" role="status">
+                  <p>No users match this MFA filter.</p>
+                  <button className="clear-filter" type="button" onClick={() => setMfaFilter('all')}>
+                    Clear filter
+                  </button>
+                </div>
+              : <UserTable users={visibleUsers} />
         )}
       </section>
     </main>

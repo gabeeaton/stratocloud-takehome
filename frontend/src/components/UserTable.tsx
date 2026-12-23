@@ -1,4 +1,5 @@
 import type { User } from '../types/user';
+import { hasOutdatedPassword, isInactive } from '../domain/security';
 
 const dateFormatter = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
@@ -35,10 +36,20 @@ export function UserTable({ users }: { users: User[] }) {
               <th scope="row">{user.name}</th>
               <td><time dateTime={user.createdAt}>{formatDate(user.createdAt)}</time></td>
               <td><time dateTime={user.passwordChangedAt}>{formatDate(user.passwordChangedAt)}</time></td>
-              <td className="numeric">{numberFormatter.format(user.daysSincePasswordChange)}</td>
+              <td className="numeric">
+                {numberFormatter.format(user.daysSincePasswordChange)}
+                {hasOutdatedPassword(user) && <span className="risk-label password-risk">Outdated</span>}
+              </td>
               <td><time dateTime={user.lastAccessedAt}>{formatDate(user.lastAccessedAt)}</time></td>
-              <td className="numeric">{numberFormatter.format(user.daysSinceLastAccess)}</td>
-              <td>{user.mfaEnabled ? 'Yes' : 'No'}</td>
+              <td className="numeric">
+                {numberFormatter.format(user.daysSinceLastAccess)}
+                {isInactive(user) && <span className="risk-label inactivity-risk">Inactive</span>}
+              </td>
+              <td>
+                <span className={user.mfaEnabled ? 'mfa-status mfa-enabled' : 'mfa-status mfa-disabled'}>
+                  {user.mfaEnabled ? 'Enabled' : 'Disabled'}
+                </span>
+              </td>
             </tr>
           ))}
         </tbody>

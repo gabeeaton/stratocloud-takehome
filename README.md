@@ -54,3 +54,16 @@ The React application uses TypeScript and plain CSS. The API module validates
 responses at the network boundary, the page manages request state and refreshes,
 and presentation components render the summary and user table. The backend
 is the source of truth for the calculated activity metrics.
+
+## Filtering and security indicators
+
+The MFA filter is client-side because the API returns only eight sample users.
+It defaults to all users and can show enabled or disabled accounts without
+another API request. Summary cards always describe the complete dataset.
+Filtering persists when the user refreshes the data, and a no-match state
+offers a way to clear the filter.
+
+The dashboard flags passwords older than 365 days (strictly greater than 365)
+and accounts with at least 90 days since last access. These are assignment
+thresholds, not general security policy. Text labels accompany colors for
+accessibility, and the thresholds use the elapsed days computed by Go.

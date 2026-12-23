@@ -89,3 +89,56 @@ tbody tr:hover { background: #fafbfc; }
   .panel-header { padding: 16px; }
   th, td { padding: 12px; }
 }
+
+.table-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  padding: 0 24px 18px;
+}
+.filter-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #45566a;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.filter-control select {
+  font: inherit;
+  min-height: 38px;
+  color: #182332;
+  background: white;
+  border: 1px solid #b5c1cf;
+  border-radius: 7px;
+  padding: 7px 28px 7px 10px;
+  cursor: pointer;
+}
+.risk-legend { margin: 0; font-size: 0.8125rem; }
+.risk-label {
+  display: block;
+  width: fit-content;
+  margin: 5px 0 0 auto;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 0.6875rem;
+  font-weight: 650;
+}
+.password-risk { background: #fde8e7; color: #9b2424; }
+.inactivity-risk { background: #fff0d5; color: #804600; }
+.mfa-status {
+  display: inline-block;
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.mfa-enabled { background: #e3f3e9; color: #21633c; }
+.mfa-disabled { background: #eef1f5; color: #44566b; }
+.clear-filter { margin-top: 14px; }
+
+@media (max-width: 640px) {
+  .table-toolbar { padding: 0 16px 16px; }
+}
